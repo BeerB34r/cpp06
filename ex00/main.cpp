@@ -27,7 +27,6 @@
 
 #include "ScalarConverter.hpp"
 #include <iostream>
-#include <sstream>
 
 int	main(int ac, char **av) {
 	switch (ac) {
@@ -36,7 +35,7 @@ int	main(int ac, char **av) {
 			}
 		case 2: {
 			try {
-			ScalarConverter::convert(av[1]);
+				ScalarConverter::convert(av[1]);
 			} catch (std::exception &e) {
 				std::cerr << e.what() << std::endl;
 				return (1);

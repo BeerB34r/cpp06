@@ -27,6 +27,7 @@
 
 #include "ScalarConverter.hpp"
 #include <iostream>
+#include <limits>
 
 static void	print_char(char c) {
 	int		i = static_cast<int>(c);
@@ -47,7 +48,8 @@ static void print_int(int i) {
 	float	f = static_cast<float>(i);
 	double	d = static_cast<double>(i);
 
-	if (c != i)
+	if (i > std::numeric_limits<char>::max()
+		|| i < std::numeric_limits<char>::min())
 		std::cout << "char: does not fit" << std::endl;
 	else if (std::isprint(c))
 		std::cout << "char:	" << c << std::endl;
@@ -63,13 +65,18 @@ static void	print_float(float f) {
 	int		i = static_cast<int>(f);
 	double	d = static_cast<double>(f);
 
-	if (c != i)
+	if (f > std::numeric_limits<char>::max()
+		|| f < std::numeric_limits<char>::min())
 		std::cout << "char: does not fit" << std::endl;
 	else if (std::isprint(c))
 		std::cout << "char:	" << c << std::endl;
 	else
 		std::cout << "char:	nonprintable" << std::endl;
-	std::cout << "int:	" << i << std::endl;
+	if (f > static_cast<float>(std::numeric_limits<int>::max())
+		|| f < static_cast<float>(std::numeric_limits<int>::min()))
+		std::cout << "int:	does not fit" << std::endl;
+	else
+		std::cout << "int:	" << i << std::endl;
 	std::cout << "float:	" << f << std::endl;
 	std::cout << "double:	" << d << std::endl;
 }
@@ -79,14 +86,23 @@ static void	print_double(double d) {
 	int		i = static_cast<int>(d);
 	float	f = static_cast<float>(d);
 
-	if (c != i)
+	if (d > std::numeric_limits<char>::max()
+		|| d < std::numeric_limits<char>::min())
 		std::cout << "char: does not fit" << std::endl;
 	else if (std::isprint(c))
 		std::cout << "char:	" << c << std::endl;
 	else
 		std::cout << "char:	nonprintable" << std::endl;
-	std::cout << "int:	" << i << std::endl;
-	std::cout << "float:	" << f << std::endl;
+	if (d > std::numeric_limits<int>::max()
+		|| d < std::numeric_limits<int>::min())
+		std::cout << "int:	does not fit" << std::endl;
+	else
+		std::cout << "int:	" << i << std::endl;
+	if (d > std::numeric_limits<float>::max()
+		|| d < std::numeric_limits<float>::min())
+		std::cout << "float:	does not fit" << std::endl;
+	else
+		std::cout << "float:	" << f << std::endl;
 	std::cout << "double:	" << d << std::endl;
 }
 
